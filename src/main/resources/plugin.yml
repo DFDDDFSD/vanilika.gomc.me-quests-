@@ -1,0 +1,18 @@
+name: VanilikaQuest
+version: '${project.version}'
+main: ru.vanilika.quest.VanilikaQuest
+api-version: '1.21'
+depend: [Vault]
+softdepend: [Essentials, CMI, EconomyPlus, VanilikaCrates]
+commands:
+  quests:
+    description: Vanilika Quest — задания
+    usage: /quests [daily|profile|top|track]
+    aliases: [quest, vq, задания]
+permissions:
+  vanilikaquest.use:
+    description: Задания и награды
+    default: true
+  vanilikaquest.admin:
+    description: Перезагрузка, сброс прогресса
+    default: op

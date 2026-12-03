@@ -1,0 +1,257 @@
+# Задания Vanilika Quest. Можно править вручную, потом /quests reload.
+# Все 10 квестов вместе рассчитаны примерно на 2–3 часа игры (прогресс идёт сразу по всем квестам).
+# Квесты запускаются автоматически, ничего нажимать не нужно.
+# Типы целей: BREAK, KILL, CRAFT, SMELT, FISH, DELIVER, BIOME, WALK, BREED, TRADE, ENCHANT, TAME, PLAYTIME, COMPLETE_QUESTS
+# target: названия через запятую или ANY. Для KILL ещё есть HOSTILE (любой враждебный моб).
+# items: МАТЕРИАЛ:КОЛИЧЕСТВО[:зачарование=уровень;зачарование=уровень[:Название]]
+# commands: %player% — ник игрока. Команды crates give работают, если установлен VanilikaCrates.
+
+categories:
+  mining:
+    name: "&6Шахтёр"
+    icon: IRON_PICKAXE
+  hunting:
+    name: "&cОхотник"
+    icon: IRON_SWORD
+  farming:
+    name: "&aФермер"
+    icon: GOLDEN_HOE
+  explore:
+    name: "&bПутешественник"
+    icon: COMPASS
+  craft:
+    name: "&eРемесленник"
+    icon: CRAFTING_TABLE
+  trade:
+    name: "&dТорговец и рыбак"
+    icon: EMERALD
+  legend:
+    name: "&5Легенда"
+    icon: NETHER_STAR
+
+quests:
+  miner1:
+    name: "&6Шахтёрская лихорадка"
+    category: mining
+    icon: IRON_PICKAXE
+    minutes: 12
+    rank-xp: 100
+    description:
+      - "Накопайте камня, угля и железа,"
+      - "переплавьте слитки и найдите алмазы."
+    objectives:
+      - {type: BREAK, target: "STONE,COBBLESTONE,DEEPSLATE,ANDESITE,DIORITE,GRANITE,TUFF", amount: 300, text: "Добыть камень"}
+      - {type: BREAK, target: "COAL_ORE,DEEPSLATE_COAL_ORE", amount: 40, text: "Добыть угольную руду"}
+      - {type: BREAK, target: "IRON_ORE,DEEPSLATE_IRON_ORE", amount: 30, text: "Добыть железную руду"}
+      - {type: SMELT, target: "IRON_INGOT", amount: 30, text: "Переплавить железо"}
+      - {type: BREAK, target: "DIAMOND_ORE,DEEPSLATE_DIAMOND_ORE", amount: 3, text: "Найти алмазы"}
+    rewards:
+      money: 20000
+      items:
+        - "IRON_PICKAXE:1:efficiency=3;unbreaking=2:&6Кирка шахтёра"
+        - "BREAD:32"
+      commands:
+        - "crates give %player% resursik 1"
+  miner2:
+    name: "&6Глубинный рудокоп"
+    category: mining
+    icon: DIAMOND_PICKAXE
+    minutes: 15
+    rank-xp: 150
+    requires: miner1
+    description:
+      - "Настоящие богатства лежат глубоко."
+      - "Соберите редкие руды и сдайте"
+      - "несколько алмазов в казну."
+    objectives:
+      - {type: BREAK, target: "REDSTONE_ORE,DEEPSLATE_REDSTONE_ORE", amount: 60, text: "Добыть редстоун"}
+      - {type: BREAK, target: "LAPIS_ORE,DEEPSLATE_LAPIS_ORE", amount: 40, text: "Добыть лазурит"}
+      - {type: BREAK, target: "GOLD_ORE,DEEPSLATE_GOLD_ORE,NETHER_GOLD_ORE", amount: 30, text: "Добыть золото"}
+      - {type: BREAK, target: "EMERALD_ORE,DEEPSLATE_EMERALD_ORE", amount: 2, text: "Найти изумруды"}
+      - {type: DELIVER, target: "DIAMOND", amount: 4, text: "Сдать алмазы"}
+    rewards:
+      money: 35000
+      items:
+        - "DIAMOND_PICKAXE:1:efficiency=4;unbreaking=3;fortune=2:&bКирка глубин"
+  hunter1:
+    name: "&cОхотник за головами"
+    category: hunting
+    icon: IRON_SWORD
+    minutes: 12
+    rank-xp: 100
+    description:
+      - "Ночь опасна, но вы сильнее."
+      - "Очистите мир от обычных монстров."
+    objectives:
+      - {type: KILL, target: "ZOMBIE,HUSK,DROWNED", amount: 25, text: "Убить зомби"}
+      - {type: KILL, target: "SKELETON,STRAY", amount: 20, text: "Убить скелетов"}
+      - {type: KILL, target: "CREEPER", amount: 10, text: "Убить криперов"}
+      - {type: KILL, target: "SPIDER,CAVE_SPIDER", amount: 15, text: "Убить пауков"}
+      - {type: KILL, target: "ENDERMAN", amount: 3, text: "Убить эндерменов"}
+    rewards:
+      money: 20000
+      items:
+        - "DIAMOND_SWORD:1:sharpness=3;unbreaking=2:&cМеч охотника"
+        - "COOKED_BEEF:32"
+      commands:
+        - "crates give %player% resursik 1"
+  hunter2:
+    name: "&cНочной кошмар"
+    category: hunting
+    icon: NETHERITE_SWORD
+    minutes: 18
+    rank-xp: 200
+    requires: hunter1
+    description:
+      - "Отправляйтесь в самые опасные места:"
+      - "в Незер и к ведьмам."
+    objectives:
+      - {type: KILL, target: "WITCH", amount: 3, text: "Убить ведьм"}
+      - {type: KILL, target: "BLAZE", amount: 10, text: "Убить блейзов"}
+      - {type: KILL, target: "WITHER_SKELETON", amount: 5, text: "Убить скелетов-иссушителей"}
+      - {type: KILL, target: "GHAST", amount: 2, text: "Убить гастов"}
+      - {type: KILL, target: "HOSTILE", amount: 40, text: "Убить любых врагов"}
+    rewards:
+      money: 40000
+      items:
+        - "GOLDEN_APPLE:8"
+        - "DIAMOND_SWORD:1:sharpness=5;looting=3;unbreaking=3:&4Клинок кошмара"
+      commands:
+        - "crates give %player% ogonechek 1"
+  farmer:
+    name: "&aХозяин земли"
+    category: farming
+    icon: GOLDEN_HOE
+    minutes: 12
+    rank-xp: 100
+    description:
+      - "Вырастите урожай, разведите скот"
+      - "и приготовьте еду."
+    objectives:
+      - {type: BREAK, target: "WHEAT,CARROTS,POTATOES,BEETROOTS", amount: 120, text: "Собрать спелый урожай"}
+      - {type: BREED, target: "ANY", amount: 10, text: "Развести животных"}
+      - {type: CRAFT, target: "BREAD", amount: 24, text: "Испечь хлеб"}
+      - {type: KILL, target: "COW,PIG,SHEEP,CHICKEN", amount: 20, text: "Забить скот"}
+      - {type: SMELT, target: "COOKED_BEEF,COOKED_PORKCHOP,COOKED_MUTTON,COOKED_CHICKEN", amount: 25, text: "Приготовить мясо"}
+    rewards:
+      money: 20000
+      items:
+        - "GOLDEN_CARROT:32"
+        - "DIAMOND_HOE:1:efficiency=3;unbreaking=3:&aМотыга фермера"
+      commands:
+        - "crates give %player% resursik 1"
+  explorer:
+    name: "&bБесконечный горизонт"
+    category: explore
+    icon: COMPASS
+    minutes: 18
+    rank-xp: 150
+    description:
+      - "Мир огромен. Идите вперёд,"
+      - "открывайте новые биомы."
+    objectives:
+      - {type: WALK, target: "ANY", amount: 4000, text: "Пройти блоков"}
+      - {type: BIOME, target: "ANY", amount: 6, text: "Посетить разных биомов"}
+      - {type: PLAYTIME, target: "ANY", amount: 20, text: "Наиграть минут"}
+    rewards:
+      money: 30000
+      items:
+        - "ENDER_PEARL:16"
+        - "LEATHER_BOOTS:1:feather_falling=4;unbreaking=3;depth_strider=2:&bСапоги странника"
+      commands:
+        - "crates give %player% resursik 1"
+  crafter:
+    name: "&eМастер на все руки"
+    category: craft
+    icon: CRAFTING_TABLE
+    minutes: 12
+    rank-xp: 100
+    description:
+      - "Создайте инструменты и мебель,"
+      - "зачаруйте несколько предметов."
+    objectives:
+      - {type: CRAFT, target: "TORCH", amount: 64, text: "Создать факелы"}
+      - {type: CRAFT, target: "CHEST", amount: 4, text: "Создать сундуки"}
+      - {type: CRAFT, target: "FURNACE", amount: 2, text: "Создать печи"}
+      - {type: CRAFT, target: "BOOKSHELF", amount: 3, text: "Создать книжные полки"}
+      - {type: CRAFT, target: "IRON_PICKAXE,IRON_AXE,IRON_SWORD,IRON_SHOVEL", amount: 4, text: "Создать железные инструменты"}
+      - {type: ENCHANT, target: "ANY", amount: 3, text: "Зачаровать предметы"}
+    rewards:
+      money: 20000
+      xp-levels: 30
+      items:
+        - "LAPIS_LAZULI:64"
+  fisher:
+    name: "&dРыбацкая удача"
+    category: trade
+    icon: FISHING_ROD
+    minutes: 12
+    rank-xp: 100
+    description:
+      - "Забросьте удочку, и клёв не"
+      - "заставит себя ждать."
+    objectives:
+      - {type: FISH, target: "ANY", amount: 30, text: "Выловить добычу"}
+      - {type: KILL, target: "DROWNED", amount: 6, text: "Убить утопленников"}
+      - {type: TRADE, target: "ANY", amount: 3, text: "Обменяться с жителями"}
+      - {type: PLAYTIME, target: "ANY", amount: 15, text: "Наиграть минут"}
+    rewards:
+      money: 20000
+      items:
+        - "FISHING_ROD:1:luck_of_the_sea=3;lure=3;unbreaking=3:&dУдочка удачи"
+  trader:
+    name: "&dТорговый магнат"
+    category: trade
+    icon: EMERALD
+    minutes: 15
+    rank-xp: 150
+    requires: fisher
+    description:
+      - "Договаривайтесь с жителями и"
+      - "защищайте деревни от рейдеров."
+    objectives:
+      - {type: TRADE, target: "ANY", amount: 15, text: "Обменяться с жителями"}
+      - {type: DELIVER, target: "EMERALD", amount: 16, text: "Сдать изумруды"}
+      - {type: KILL, target: "PILLAGER,VINDICATOR,EVOKER", amount: 10, text: "Отбить рейдеров"}
+      - {type: CRAFT, target: "EMERALD_BLOCK", amount: 1, text: "Создать блок изумруда"}
+    rewards:
+      money: 35000
+      items:
+        - "TOTEM_OF_UNDYING:1"
+      commands:
+        - "crates give %player% ogonechek 1"
+  legend:
+    name: "&5Легенда Vanilika"
+    category: legend
+    icon: NETHER_STAR
+    minutes: 20
+    rank-xp: 300
+    description:
+      - "Финальное испытание."
+      - "Выполните все остальные квесты и"
+      - "победите Иссушителя."
+    objectives:
+      - {type: COMPLETE_QUESTS, target: "ANY", amount: 9, text: "Выполнить все остальные квесты"}
+      - {type: KILL, target: "WITHER", amount: 1, text: "Победить Иссушителя"}
+      - {type: BREAK, target: "OBSIDIAN", amount: 20, text: "Добыть обсидиан"}
+    rewards:
+      money: 120000
+      xp-levels: 50
+      items:
+        - "NETHERITE_INGOT:2"
+        - "DIAMOND_CHESTPLATE:1:protection=4;unbreaking=3;mending=1:&5Нагрудник легенды"
+      commands:
+        - "crates give %player% enderchik 1"
+
+# Ежедневные мини-задания: каждый день игроку выдаётся несколько случайных. Награда выдаётся сразу.
+daily-pool:
+  - {id: d_stone, type: BREAK, target: "STONE,COBBLESTONE,DEEPSLATE", amount: 250, text: "Добыть камень", money: 4000}
+  - {id: d_ore, type: BREAK, target: "COAL_ORE,DEEPSLATE_COAL_ORE,IRON_ORE,DEEPSLATE_IRON_ORE,COPPER_ORE,DEEPSLATE_COPPER_ORE", amount: 60, text: "Добыть руду", money: 5000}
+  - {id: d_logs, type: BREAK, target: "OAK_LOG,SPRUCE_LOG,BIRCH_LOG,JUNGLE_LOG,ACACIA_LOG,DARK_OAK_LOG,CHERRY_LOG,MANGROVE_LOG", amount: 80, text: "Нарубить дерева", money: 3500}
+  - {id: d_zombies, type: KILL, target: "HOSTILE", amount: 30, text: "Убить врагов", money: 5000}
+  - {id: d_fish, type: FISH, target: "ANY", amount: 20, text: "Выловить рыбу", money: 4000}
+  - {id: d_walk, type: WALK, target: "ANY", amount: 2500, text: "Пройти блоков", money: 3000}
+  - {id: d_breed, type: BREED, target: "ANY", amount: 8, text: "Развести животных", money: 4500}
+  - {id: d_craft, type: CRAFT, target: "ANY", amount: 40, text: "Создать предметы", money: 3500}
+  - {id: d_smelt, type: SMELT, target: "ANY", amount: 50, text: "Переплавить предметы", money: 4000}
+  - {id: d_time, type: PLAYTIME, target: "ANY", amount: 25, text: "Наиграть минут", money: 3000}
